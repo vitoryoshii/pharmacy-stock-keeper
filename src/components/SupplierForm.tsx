@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Supplier } from '@/types';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
@@ -22,13 +22,21 @@ function formatCNPJ(value: string) {
     .slice(0, 18);
 }
 
+const getInitialFormData = (supplier?: Supplier) => ({
+  name: supplier?.name || '',
+  cnpj: supplier?.cnpj || '',
+  email: supplier?.email || '',
+  phone: supplier?.phone || '',
+});
+
 export function SupplierForm({ open, onClose, onSave, supplier }: SupplierFormProps) {
-  const [formData, setFormData] = useState({
-    name: supplier?.name || '',
-    cnpj: supplier?.cnpj || '',
-    email: supplier?.email || '',
-    phone: supplier?.phone || '',
-  });
+  const [formData, setFormData] = useState(getInitialFormData(supplier));
+
+  useEffect(() => {
+    if (open) {
+      setFormData(getInitialFormData(supplier));
+    }
+  }, [open, supplier]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
