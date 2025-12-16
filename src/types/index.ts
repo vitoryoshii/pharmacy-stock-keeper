@@ -9,6 +9,7 @@ export interface Medication {
   quantity: number;
   minStock: number;
   supplierId: string;
+  isControlled: boolean; // Portaria 344/98
   createdAt: string;
 }
 
