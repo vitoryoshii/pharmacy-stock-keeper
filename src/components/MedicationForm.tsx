@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Medication, Supplier } from '@/types';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
@@ -15,19 +15,27 @@ interface MedicationFormProps {
   medication?: Medication;
 }
 
+const getInitialFormData = (medication?: Medication) => ({
+  name: medication?.name || '',
+  batch: medication?.batch || '',
+  expirationDate: medication?.expirationDate || '',
+  eanCode: medication?.eanCode || '',
+  msRegistry: medication?.msRegistry || '',
+  invoiceNumber: medication?.invoiceNumber || '',
+  quantity: medication?.quantity || 0,
+  minStock: medication?.minStock || 10,
+  supplierId: medication?.supplierId || '',
+  isControlled: medication?.isControlled || false,
+});
+
 export function MedicationForm({ open, onClose, onSave, suppliers, medication }: MedicationFormProps) {
-  const [formData, setFormData] = useState({
-    name: medication?.name || '',
-    batch: medication?.batch || '',
-    expirationDate: medication?.expirationDate || '',
-    eanCode: medication?.eanCode || '',
-    msRegistry: medication?.msRegistry || '',
-    invoiceNumber: medication?.invoiceNumber || '',
-    quantity: medication?.quantity || 0,
-    minStock: medication?.minStock || 10,
-    supplierId: medication?.supplierId || '',
-    isControlled: medication?.isControlled || false,
-  });
+  const [formData, setFormData] = useState(getInitialFormData(medication));
+
+  useEffect(() => {
+    if (open) {
+      setFormData(getInitialFormData(medication));
+    }
+  }, [open, medication]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
