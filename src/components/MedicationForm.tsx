@@ -5,6 +5,7 @@ import { Input } from './ui/input';
 import { Label } from './ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from './ui/dialog';
+import { Checkbox } from './ui/checkbox';
 
 interface MedicationFormProps {
   open: boolean;
@@ -25,6 +26,7 @@ export function MedicationForm({ open, onClose, onSave, suppliers, medication }:
     quantity: medication?.quantity || 0,
     minStock: medication?.minStock || 10,
     supplierId: medication?.supplierId || '',
+    isControlled: medication?.isControlled || false,
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -122,7 +124,7 @@ export function MedicationForm({ open, onClose, onSave, suppliers, medication }:
                 required
               />
             </div>
-            <div className="space-y-2 md:col-span-2">
+            <div className="space-y-2">
               <Label htmlFor="supplier">Fornecedor *</Label>
               <Select
                 value={formData.supplierId}
@@ -140,6 +142,16 @@ export function MedicationForm({ open, onClose, onSave, suppliers, medication }:
                   ))}
                 </SelectContent>
               </Select>
+            </div>
+            <div className="flex items-center space-x-3 pt-6">
+              <Checkbox
+                id="isControlled"
+                checked={formData.isControlled}
+                onCheckedChange={(checked) => setFormData({ ...formData, isControlled: checked === true })}
+              />
+              <Label htmlFor="isControlled" className="text-sm font-medium leading-none cursor-pointer">
+                Controle Especial (Portaria 344/98)
+              </Label>
             </div>
           </div>
           <DialogFooter className="mt-6">

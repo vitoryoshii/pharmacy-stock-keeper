@@ -40,11 +40,12 @@ const initialMedications: Medication[] = [
     quantity: 150,
     minStock: 50,
     supplierId: '1',
+    isControlled: false,
     createdAt: '2024-03-01T09:00:00Z',
   },
   {
     id: '2',
-    name: 'Dipirona Sódica 1g',
+    name: 'Clonazepam 2mg',
     batch: 'LT2024002',
     expirationDate: '2025-01-20',
     eanCode: '7891234567891',
@@ -53,6 +54,7 @@ const initialMedications: Medication[] = [
     quantity: 25,
     minStock: 30,
     supplierId: '1',
+    isControlled: true,
     createdAt: '2024-03-02T10:00:00Z',
   },
   {
@@ -66,11 +68,12 @@ const initialMedications: Medication[] = [
     quantity: 80,
     minStock: 40,
     supplierId: '2',
+    isControlled: false,
     createdAt: '2024-03-03T11:00:00Z',
   },
   {
     id: '4',
-    name: 'Ibuprofeno 600mg',
+    name: 'Morfina 10mg',
     batch: 'LT2024004',
     expirationDate: '2025-08-10',
     eanCode: '7891234567893',
@@ -79,6 +82,7 @@ const initialMedications: Medication[] = [
     quantity: 10,
     minStock: 25,
     supplierId: '2',
+    isControlled: true,
     createdAt: '2024-03-04T12:00:00Z',
   },
 ];

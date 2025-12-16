@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus, Search, Edit, Trash2 } from 'lucide-react';
+import { Plus, Search, Edit, Trash2, ShieldAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { DataTable } from '@/components/DataTable';
@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Medication, Supplier } from '@/types';
 import { format, parseISO, differenceInDays } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -61,9 +62,26 @@ export function Medications({ medications, suppliers, onAdd, onUpdate, onDelete 
       key: 'name', 
       header: 'Medicamento',
       render: (item: Medication) => (
-        <div>
-          <p className="font-medium">{item.name}</p>
-          <p className="text-xs text-muted-foreground">Lote: {item.batch}</p>
+        <div className="flex items-center gap-2">
+          <div>
+            <p className="font-medium">{item.name}</p>
+            <p className="text-xs text-muted-foreground">Lote: {item.batch}</p>
+          </div>
+          {item.isControlled && (
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Badge variant="destructive" className="flex items-center gap-1 text-xs">
+                    <ShieldAlert className="h-3 w-3" />
+                    344/98
+                  </Badge>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Medicamento de Controle Especial - Portaria 344/98</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          )}
         </div>
       )
     },
