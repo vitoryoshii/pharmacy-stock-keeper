@@ -40,7 +40,7 @@ const initialMedications: Medication[] = [
     quantity: 150,
     minStock: 50,
     supplierId: '1',
-    isControlled: false,
+    controlType: '',
     createdAt: '2024-03-01T09:00:00Z',
   },
   {
@@ -54,7 +54,7 @@ const initialMedications: Medication[] = [
     quantity: 25,
     minStock: 30,
     supplierId: '1',
-    isControlled: true,
+    controlType: 'B1',
     createdAt: '2024-03-02T10:00:00Z',
   },
   {
@@ -68,7 +68,7 @@ const initialMedications: Medication[] = [
     quantity: 80,
     minStock: 40,
     supplierId: '2',
-    isControlled: false,
+    controlType: '',
     createdAt: '2024-03-03T11:00:00Z',
   },
   {
@@ -82,7 +82,7 @@ const initialMedications: Medication[] = [
     quantity: 10,
     minStock: 25,
     supplierId: '2',
-    isControlled: true,
+    controlType: 'A1',
     createdAt: '2024-03-04T12:00:00Z',
   },
 ];

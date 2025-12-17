@@ -1,11 +1,10 @@
 import { useState, useEffect } from 'react';
-import { Medication, Supplier } from '@/types';
+import { Medication, Supplier, CONTROL_TYPES, ControlType } from '@/types';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from './ui/dialog';
-import { Checkbox } from './ui/checkbox';
 
 interface MedicationFormProps {
   open: boolean;
@@ -25,7 +24,7 @@ const getInitialFormData = (medication?: Medication) => ({
   quantity: medication?.quantity || 0,
   minStock: medication?.minStock || 10,
   supplierId: medication?.supplierId || '',
-  isControlled: medication?.isControlled || false,
+  controlType: (medication?.controlType || '') as ControlType,
 });
 
 export function MedicationForm({ open, onClose, onSave, suppliers, medication }: MedicationFormProps) {
@@ -151,15 +150,23 @@ export function MedicationForm({ open, onClose, onSave, suppliers, medication }:
                 </SelectContent>
               </Select>
             </div>
-            <div className="flex items-center space-x-3 pt-6">
-              <Checkbox
-                id="isControlled"
-                checked={formData.isControlled}
-                onCheckedChange={(checked) => setFormData({ ...formData, isControlled: checked === true })}
-              />
-              <Label htmlFor="isControlled" className="text-sm font-medium leading-none cursor-pointer">
-                Controle Especial (Portaria 344/98)
-              </Label>
+            <div className="space-y-2">
+              <Label htmlFor="controlType">Portaria 344/98</Label>
+              <Select
+                value={formData.controlType || 'none'}
+                onValueChange={(value) => setFormData({ ...formData, controlType: (value === 'none' ? '' : value) as ControlType })}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Selecione se controlado" />
+                </SelectTrigger>
+                <SelectContent>
+                  {CONTROL_TYPES.map((type) => (
+                    <SelectItem key={type.id || 'none'} value={type.id || 'none'}>
+                      {type.label}{type.description ? ` - ${type.description}` : ''}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
           </div>
           <DialogFooter className="mt-6">
