@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { DataTable } from '@/components/DataTable';
 import { MedicationForm } from '@/components/MedicationForm';
 import { Badge } from '@/components/ui/badge';
-import { Medication, Supplier } from '@/types';
+import { Medication, Supplier, CONTROL_TYPES } from '@/types';
 import { format, parseISO, differenceInDays } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
@@ -57,33 +57,41 @@ export function Medications({ medications, suppliers, onAdd, onUpdate, onDelete 
     return null;
   };
 
+  const getControlLabel = (controlType: string) => {
+    const type = CONTROL_TYPES.find(t => t.id === controlType);
+    return type ? { label: type.label, description: type.description } : null;
+  };
+
   const columns = [
     { 
       key: 'name', 
       header: 'Medicamento',
-      render: (item: Medication) => (
-        <div className="flex items-center gap-2">
-          <div>
-            <p className="font-medium">{item.name}</p>
-            <p className="text-xs text-muted-foreground">Lote: {item.batch}</p>
+      render: (item: Medication) => {
+        const control = item.controlType ? getControlLabel(item.controlType) : null;
+        return (
+          <div className="flex items-center gap-2">
+            <div>
+              <p className="font-medium">{item.name}</p>
+              <p className="text-xs text-muted-foreground">Lote: {item.batch}</p>
+            </div>
+            {control && (
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Badge variant="destructive" className="flex items-center gap-1 text-xs">
+                      <ShieldAlert className="h-3 w-3" />
+                      {control.label}
+                    </Badge>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Portaria 344/98 - {control.description}</p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+            )}
           </div>
-          {item.isControlled && (
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger>
-                  <Badge variant="destructive" className="flex items-center gap-1 text-xs">
-                    <ShieldAlert className="h-3 w-3" />
-                    344/98
-                  </Badge>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>Medicamento de Controle Especial - Portaria 344/98</p>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
-          )}
-        </div>
-      )
+        );
+      }
     },
     { 
       key: 'eanCode', 
